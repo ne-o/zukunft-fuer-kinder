@@ -117,7 +117,7 @@ p { margin: 0 0 1em; }
   margin: 0 0 1rem; color: var(--c-cta);
   font-family: var(--font-body); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
 }
-.hero h1 { max-width: 13ch; }
+.hero h1 { font-size: clamp(1.85rem, 5.5vw, 3.9rem); white-space: nowrap; }
 .lead { font-size: 1.2rem; color: var(--c-muted); max-width: 34rem; }
 .hero-media { position: relative; margin: 0; }
 .hero-img {
@@ -135,7 +135,7 @@ p { margin: 0 0 1em; }
   /* Photo fills the right part of the section and fades into the background on its left. */
   .hero { padding: 0; min-height: 34rem; display: flex; align-items: center; }
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-text { position: relative; z-index: 1; max-width: min(36rem, 46%); padding: 5rem 0 5.5rem; }
+  .hero-text { position: relative; z-index: 1; max-width: min(40rem, 56%); padding: 5rem 0 5.5rem; }
   .hero-media { position: absolute; inset: 0 0 0 auto; width: 58%; }
   .hero-img {
     position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none;
