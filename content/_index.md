@@ -3,7 +3,7 @@ title: Startseite
 description: Die Schönebeck-Stiftung „Zukunft für Kinder“ fördert seit 2007 Bildung, Gesundheit und Kinderrechte – vor allem in Nepal.
 hero:
   kicker: Schönebeck-Stiftung · seit 2007
-  headline: Zukunft fuer Kinder
+  headline: Zukunft für Kinder
   text: Wir fördern Bildung, Aufklärung und Gesundheitsvorsorge für Kinder und Jugendliche – vor allem in Nepal und gemeinsam mit Plan Deutschland.
   image: images/kinder-lachen-nepal.jpg
   image_alt: Lachende Schulkinder in Nepal
