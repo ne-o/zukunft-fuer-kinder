@@ -88,9 +88,9 @@ help:
 
 more_title: From our work
 more:
-  - label: Foundation profile (PDF, in German)
-    url: /downloads/stiftungssteckbrief.pdf
-    text: The foundation at a glance
+  - label: Annual Report 2026
+    url: /en/jahresbericht-2026.html
+    text: Report on our work and impact
   - label: Founders' trip to Nepal 2016 (in German)
     url: /nepal-besuch-2016.html
     text: Report by the foundation's board

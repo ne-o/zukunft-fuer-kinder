@@ -1,35 +1,206 @@
 {{ define "main" }}
 {{- /* Project overview (/projekte.html, /en/projects.html): the project
-   marked as current, timeline of all projects (from their front matter
-   dates), then the intro text. Entries with build.render "never" appear in
-   the timeline without a link. The English overview links each project's
-   English page where there is one (x.en.md), else the German page. */ -}}
+   marked as current, a filterable card grid of all projects, then the
+   intro text. Entries with build.render "never" appear as cards without a
+   link. The English overview links each project's English page where there
+   is one (x.en.md), else the German page. */ -}}
 {{- $en := eq site.Language.Lang "en" -}}
 {{- $all := ((index hugo.Sites 0).GetPage "/projekte").RegularPages.ByDate.Reverse -}}
+{{- $scratch := newScratch -}}
+{{- $scratch.Set "cats" (slice) -}}
+{{- $scratch.Set "countries" (slice) -}}
+{{- $scratch.Set "years" (slice) -}}
+{{- range $all -}}
+  {{- with .Params.kategorie }}{{ range . }}{{ $scratch.Add "cats" (slice .) }}{{ end }}{{ end -}}
+  {{- with .Params.country }}{{ $scratch.Add "countries" (slice .) }}{{ end -}}
+  {{- $scratch.Add "years" (slice (.Date.Format "2006")) -}}
+  {{- with .Params.datum }}{{ range . }}{{ $scratch.Add "years" (slice ((time .).Format "2006")) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $catOptions := slice -}}
+{{- $catNames := dict -}}
+{{- $categories := .Params.categories | default (slice
+  (dict "key" "Schul- & Vorschulbildung" "name" (cond $en "School & preschool education" "Schul- & Vorschulbildung"))
+  (dict "key" "Berufsbildung & Perspektiven" "name" (cond $en "Vocational training & prospects" "Berufsbildung & Perspektiven"))
+  (dict "key" "Kinderrechte & Kinderschutz" "name" (cond $en "Children's rights & child protection" "Kinderrechte & Kinderschutz"))
+  (dict "key" "Gesundheit & Psychosoziale Hilfe" "name" (cond $en "Health & psychosocial support" "Gesundheit & Psychosoziale Hilfe"))
+  (dict "key" "Akute Nothilfe & Katastrophenhilfe" "name" (cond $en "Emergency aid & disaster relief" "Akute Nothilfe & Katastrophenhilfe"))
+) -}}
+{{- range $categories -}}
+  {{- $key := .key | default .name -}}
+  {{- $name := .name | default $key -}}
+  {{- $catOptions = $catOptions | append (dict "key" $key "name" $name) -}}
+  {{- $catNames = merge $catNames (dict $key $name) -}}
+{{- end -}}
+{{- range $catKey := (sort (uniq ($scratch.Get "cats"))) -}}
+  {{- $found := false -}}
+  {{- range $catOptions }}{{ if eq .key $catKey }}{{ $found = true }}{{ end }}{{ end -}}
+  {{- if not $found -}}
+    {{- $catOptions = $catOptions | append (dict "key" $catKey "name" $catKey) -}}
+    {{- $catNames = merge $catNames (dict $catKey $catKey) -}}
+  {{- end -}}
+{{- end -}}
+{{- $countries := sort (uniq ($scratch.Get "countries")) -}}
+{{- $years := sort (uniq ($scratch.Get "years")) "value" "desc" -}}
 {{ partial "page-header.html" (dict "page" .) }}
 
 {{ partial "current-project.html" (dict "donate" true) }}
 
-<section class="container narrow timeline-section">
-  <h2>{{ T "timeline_title" }}</h2>
-  {{ with T "german_only_note" }}<p class="notice">{{ . }}</p>{{ end }}
-  <ol class="timeline">
+{{- $helpTitle := .Params.help_title | default .Params.categories_title -}}
+{{- $helpBody := .Content -}}
+{{- if and (not $helpTitle) (not (strings.TrimSpace (string $helpBody))) -}}
+  {{- $helpTitle = "Wo und wie wir helfen" -}}
+{{- end -}}
+{{- if or $helpTitle (strings.TrimSpace (string $helpBody)) }}
+<section class="project-categories" aria-labelledby="project-help-title">
+  <div class="container narrow">
+    {{ with $helpTitle }}<h2 id="project-help-title">{{ . }}</h2>{{ end }}
+    {{ with $helpBody }}<div class="prose">{{ . }}</div>{{ end }}
+  </div>
+</section>
+{{- end }}
+
+<section class="cards-section projects-overview" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="narrow">
+      <h2 class="section-title" id="projects-title">{{ T "timeline_title" }}</h2>
+      {{ with T "german_only_note" }}<p class="notice">{{ . }}</p>{{ end }}
+
+      <form class="project-filters" id="project-filters" aria-label="Filter">
+    <div class="filter-field">
+      <span class="filter-label">{{ T "filter_category" }}</span>
+      <details class="filter-dropdown" data-filter="category">
+        <summary class="filter-trigger"><span class="filter-value" data-default="{{ T "filter_all" }}">{{ T "filter_all" }}</span></summary>
+        <div class="filter-options" role="group" aria-label="{{ T "filter_category" }}">
+          {{- range $catOptions }}
+          <label class="filter-option"><input type="checkbox" value="{{ .key }}"> <span>{{ .name }}</span></label>
+          {{- end }}
+        </div>
+      </details>
+    </div>
+    <div class="filter-field">
+      <span class="filter-label">{{ T "filter_date" }}</span>
+      <details class="filter-dropdown" data-filter="year">
+        <summary class="filter-trigger"><span class="filter-value" data-default="{{ T "filter_all" }}">{{ T "filter_all" }}</span></summary>
+        <div class="filter-options" role="group" aria-label="{{ T "filter_date" }}">
+          {{- range $years }}
+          <label class="filter-option"><input type="checkbox" value="{{ . }}"> <span>{{ . }}</span></label>
+          {{- end }}
+        </div>
+      </details>
+    </div>
+    <div class="filter-field">
+      <span class="filter-label">{{ T "filter_country" }}</span>
+      <details class="filter-dropdown" data-filter="country">
+        <summary class="filter-trigger"><span class="filter-value" data-default="{{ T "filter_all" }}">{{ T "filter_all" }}</span></summary>
+        <div class="filter-options" role="group" aria-label="{{ T "filter_country" }}">
+          {{- range $countries }}
+          <label class="filter-option"><input type="checkbox" value="{{ . }}"> <span>{{ partial "country.html" . }}</span></label>
+          {{- end }}
+        </div>
+      </details>
+    </div>
+    <p class="filter-count" aria-live="polite"><span id="project-count">{{ len $all }}</span> {{ T "filter_results" }}</p>
+      </form>
+    </div>
+
+  <div class="cards project-cards" id="project-grid">
     {{- range $all }}
-    {{- $p := partial "in-lang.html" . }}
-    <li>
-      <time datetime="{{ .Date | time.Format "2006-01" }}">{{ .Date | time.Format "Jan 2006" }}</time>
-      <div>
-        {{ if $p.RelPermalink }}<a href="{{ $p.RelPermalink }}"{{ if partial "is-german-file.html" $p }} lang="de"{{ end }}>{{ $p.Title }}</a>{{ else }}<span>{{ $p.Title }}</span>{{ end }}
-        <span class="chip">{{ partial "country.html" .Params.country }}</span>
-        {{ if not $en }}{{ with .Params.note }}<small>{{ . }}</small>{{ end }}{{ end }}
-        {{ with .Params.downloads }}<small class="timeline-docs">{{ len . }} {{ cond (eq (len .) 1) (T "report_one") (T "report_other") }} (PDF)</small>{{ end }}
+    {{- $p := partial "in-lang.html" . -}}
+    {{- $cats := .Params.kategorie | default (slice) -}}
+    {{- $years := slice (.Date.Format "2006") -}}
+    {{- with .Params.datum }}{{ range . }}{{ $years = $years | append ((time .).Format "2006") }}{{ end }}{{ end -}}
+    {{- $years = uniq $years -}}
+    <article class="card project-card" data-category="{{ delimit $cats "|" }}" data-country="{{ .Params.country | default "" }}" data-year="{{ delimit $years "|" }}">
+      {{ if $p.RelPermalink }}<a class="card-media-link" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+        {{ if .Params.image }}{{ partial "img.html" (dict "src" .Params.image "alt" "" "sizes" "(min-width: 72em) 18rem, (min-width: 50em) 45vw, 100vw" "class" "card-img") }}{{ else }}<div class="card-img img-fallback">{{ partial "country.html" .Params.country }}</div>{{ end }}
+      </a>{{ else }}
+        {{ if .Params.image }}{{ partial "img.html" (dict "src" .Params.image "alt" "" "sizes" "(min-width: 72em) 18rem, (min-width: 50em) 45vw, 100vw" "class" "card-img") }}{{ else }}<div class="card-img img-fallback">{{ partial "country.html" .Params.country }}</div>{{ end }}
+      {{ end }}
+      <div class="card-body">
+        <p class="project-card-meta">
+          <time datetime="{{ .Date | time.Format "2006-01" }}">{{ .Date | time.Format "Jan 2006" }}</time>
+          {{ with .Params.country }}<span class="chip">{{ partial "country.html" . }}</span>{{ end }}
+        </p>
+        <h3{{ if partial "is-german-file.html" $p }} lang="de"{{ end }}>
+          {{ if $p.RelPermalink }}<a class="card-link-cover" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ else }}{{ $p.Title }}{{ end }}
+        </h3>
+        {{ with $cats }}
+        <p class="chip-row">
+          {{- range . -}}
+            {{- $label := . -}}
+            {{- range $.Params.categories }}{{ if eq (.key | default .name) $label }}{{ $label = .name }}{{ end }}{{ end -}}
+            <span class="chip chip-muted">{{ $label }}</span>
+          {{- end }}
+        </p>
+        {{ end }}
+        {{ if not $en }}{{ with .Params.note }}<p class="card-note">{{ . }}</p>{{ end }}{{ end }}
       </div>
-    </li>
+    </article>
     {{- end }}
-  </ol>
+  </div>
+  <p class="filter-empty notice" id="project-empty" hidden>{{ if $en }}No projects match the selected filters.{{ else }}Keine Projekte passen zu den gewählten Filtern.{{ end }}</p>
+  </div>
 </section>
 
-<div class="container narrow">
-  <div class="prose">{{ .Content }}</div>
-</div>
+<script>
+(function () {
+  var form = document.getElementById('project-filters');
+  var grid = document.getElementById('project-grid');
+  if (!form || !grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
+  var count = document.getElementById('project-count');
+  var empty = document.getElementById('project-empty');
+  var dropdowns = Array.prototype.slice.call(form.querySelectorAll('.filter-dropdown'));
+
+  function selectedValues(dropdown) {
+    return Array.prototype.slice.call(dropdown.querySelectorAll('input[type="checkbox"]:checked')).map(function (cb) { return cb.value; });
+  }
+  function matchAny(values, attr) {
+    if (!values.length) return true;
+    if (!attr) return false;
+    var items = attr.split('|');
+    return values.some(function (v) { return items.indexOf(v) !== -1; });
+  }
+  function updateLabel(dropdown) {
+    var valueEl = dropdown.querySelector('.filter-value');
+    if (!valueEl) return;
+    var labels = Array.prototype.slice.call(dropdown.querySelectorAll('input[type="checkbox"]:checked')).map(function (cb) {
+      var text = cb.parentNode.querySelector('span');
+      return text ? text.textContent.trim() : cb.value;
+    });
+    valueEl.textContent = labels.length ? labels.join(', ') : (valueEl.getAttribute('data-default') || '');
+    dropdown.classList.toggle('is-active', labels.length > 0);
+  }
+  function apply() {
+    var filters = {};
+    dropdowns.forEach(function (d) {
+      filters[d.getAttribute('data-filter')] = selectedValues(d);
+      updateLabel(d);
+    });
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = matchAny(filters.category, card.getAttribute('data-category'))
+        && matchAny(filters.year, card.getAttribute('data-year'))
+        && matchAny(filters.country, card.getAttribute('data-country'));
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) count.textContent = shown;
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  form.addEventListener('change', apply);
+  form.addEventListener('toggle', function (e) {
+    var opened = e.target;
+    if (!opened.open) return;
+    dropdowns.forEach(function (d) { if (d !== opened) d.removeAttribute('open'); });
+  }, true);
+  document.addEventListener('click', function (e) {
+    dropdowns.forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') dropdowns.forEach(function (d) { d.removeAttribute('open'); });
+  });
+})();
+</script>
 {{ end }}

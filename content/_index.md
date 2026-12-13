@@ -62,9 +62,9 @@ help:
   question: Sie möchten eine Aktion mit uns planen oder haben Fragen? Schreiben Sie uns gerne.
 more_title: Aus unserer Arbeit
 more:
-  - label: Stiftungssteckbrief (PDF)
-    url: /downloads/stiftungssteckbrief.pdf
-    text: Die Stiftung auf einen Blick
+  - label: Jahresbericht 2026
+    url: /jahresbericht-2026.html
+    text: Bericht über unsere Arbeit und Wirkung
   - label: Stifterreise nach Nepal 2016
     url: /nepal-besuch-2016.html
     text: Bericht des Stiftungsvorstands

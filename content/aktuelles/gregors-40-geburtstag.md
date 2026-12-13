@@ -1,7 +1,7 @@
 ---
 title: Gregors 40. Geburtstag für die Stiftung
 date: 2025-01-01
-category: Spendenaktion
+category: Anlassspenden & Privatinitiativen
 lead: Statt Geschenken wünschte sich Gregor Spenden für Kinder in Nepal – und seine Gäste waren großzügig.
 image: ''
 image_alt: ''

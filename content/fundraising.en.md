@@ -5,7 +5,24 @@ headline: News from the foundation
 lead: What is coming up and how people support our foundation.
 events_title: Upcoming events
 events: []
-posts_title: Posts
+get_active_title: Get involved and help
+get_active_intro: "Getting involved is easier than many people think. Anyone can take part – with an idea of their own, an event, or simply by spreading the word."
+get_active:
+  - title: Corporate engagement
+    image: images/archiv/roemerfamilie-1000px.webp
+    image_alt: The RÖMERFAMILIE team supporting the foundation
+    text: "Companies can support our projects in a targeted way – for example as a partner, with a team fundraising campaign, or instead of customer gifts. This makes social commitment effective together."
+  - title: Fundraisers & events
+    image: images/archiv/img-20181216-144531.webp
+    image_alt: Participants at a sprint event in support of the foundation
+    text: "A run, a market stall or a raffle: with your own event, people come together to raise funds for children. Even small contributions add up to a lot."
+  - title: Occasion donations & private initiatives
+    image: images/archiv/img-20190714-wa0009.webp
+    image_alt: Guests at a birthday celebration donating to the foundation
+    text: "Whether a birthday, wedding or personal wish: instead of gifts, you can ask for a donation for children. A personal occasion becomes concrete help."
+get_active_cta: "Would you like to help directly or talk about your own idea?"
+posts_title: Achieved together
+posts_intro: "Here we show a selection of fundraising activities that have already been successfully completed. We are very grateful for this support. We hope these examples inspire others – just as the generosity of all our donors inspires us again and again."
 archive_title: From previous years
 ---
 

@@ -1,9 +1,8 @@
 ---
 title: Projekte
 lead: Seit der Gründung im Juni 2007 hat die Schönebeck-Stiftung „Zukunft für Kinder“ Projekte in Nepal, Afrika, Asien und der Karibik unterstützt – gemeinsam mit Plan.
+help_title: Unsere Projektschwerpunkte
 ---
-
-## Situation in Nepal
 
 ![](images/archiv/1389816231.webp)
 

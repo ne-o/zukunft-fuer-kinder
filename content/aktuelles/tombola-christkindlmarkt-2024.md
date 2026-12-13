@@ -1,7 +1,7 @@
 ---
 title: Tombola auf dem Christkindlmarkt
 date: 2024-12-01
-category: Veranstaltung
+category: Spendenaktionen & Veranstaltungen
 lead: Beim Untermeitinger Christkindlmarkt 2024 gab es am Stand der Stiftung eine Tombola – jedes Los half mit.
 image: ''
 image_alt: ''

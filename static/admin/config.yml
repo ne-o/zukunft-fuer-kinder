@@ -277,6 +277,30 @@ collections:
         widget: datetime
         time_format: false
         format: YYYY-MM-DD
+        hint: "Bestimmt die Reihenfolge in der Zeitleiste."
+      - label: Datum
+        name: datum
+        widget: list
+        required: false
+        summary: "{{fields.datum}}"
+        field:
+          label: Datum
+          name: datum
+          widget: datetime
+          time_format: false
+          format: YYYY-MM-DD
+        hint: "Ein oder mehrere Daten auswählen."
+      - label: Kategorie
+        name: kategorie
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - "Schul- & Vorschulbildung"
+          - "Berufsbildung & Perspektiven"
+          - "Kinderrechte & Kinderschutz"
+          - "Gesundheit & Psychosoziale Hilfe"
+          - "Akute Nothilfe & Katastrophenhilfe"
       - { label: Land, name: country, widget: string, hint: "z. B. Nepal" }
       - { label: Hinweis, name: note, widget: string, required: false, hint: "z. B. „Fortführung von September 2022“" }
       - { label: Vorschaubild, name: image, widget: image, required: false, hint: "Für die Projektübersicht. Leer = Fläche mit dem Ländernamen." }
@@ -330,7 +354,14 @@ collections:
         time_format: false
         format: YYYY-MM-DD
         hint: Bestimmt die Reihenfolge; angezeigt wird nur das Jahr.
-      - { label: Art, name: category, widget: select, options: [Spendenaktion, Veranstaltung, Aus der Stiftung, Projektbericht, Jahresrückblick] }
+      - label: Kategorie
+        name: category
+        widget: select
+        options:
+          - "Unternehmensengagement"
+          - "Spendenaktionen & Veranstaltungen"
+          - "Anlassspenden & Privatinitiativen"
+          - "Jahresrückblicke & Spendenbilanzen"
       - { label: Kurzfassung, name: lead, widget: text, i18n: true, hint: "Ein bis zwei Sätze – steht auf der Kachel und oben im Beitrag." }
       - { label: Foto, name: image, widget: image, required: false, hint: "Leer = farbige Fläche mit der Art des Beitrags." }
       - { label: Bildbeschreibung (für Blinde und Suchmaschinen), name: image_alt, widget: string, required: false, i18n: true }
@@ -349,11 +380,18 @@ collections:
     label: Weitere Seiten
     icon: description
     files:
-      - { name: projekte, label: "Projekte (Einleitung)", file: content/projekte/_index.md, fields: &page_fields [
+      - name: projekte
+        label: "Projekte (Einleitung)"
+        file: content/projekte/_index.md
+        fields:
+          - { label: Titel, name: title, widget: string }
+          - { label: Einleitungssatz, name: lead, widget: text, required: false }
+          - { label: "Überschrift (z. B. Wo und wie wir helfen)", name: help_title, widget: string, required: false }
+          - { label: Text, name: body, widget: markdown }
+      - { name: vision, label: Unsere Vision, file: content/unsere-vision.md, fields: &page_fields [
           { label: Titel, name: title, widget: string },
           { label: Einleitungssatz, name: lead, widget: text, required: false },
           { label: Text, name: body, widget: markdown } ] }
-      - { name: vision, label: Unsere Vision, file: content/unsere-vision.md, fields: *page_fields }
       - name: fundraising
         label: Aktuelles
         file: content/fundraising.md
@@ -375,7 +413,21 @@ collections:
               - { label: Text, name: text, widget: text, required: false }
               - { label: Linktext, name: link_label, widget: string, required: false }
               - { label: Link, name: link_url, widget: string, required: false }
+          - { label: "„Aktiv werden und helfen“ – Überschrift", name: get_active_title, widget: string, required: false }
+          - { label: "„Aktiv werden und helfen“ – Einleitung", name: get_active_intro, widget: text, required: false }
+          - label: "„Aktiv werden und helfen“ – Kacheln"
+            name: get_active
+            widget: list
+            required: false
+            summary: "{{title}}"
+            fields:
+              - { label: Titel, name: title, widget: string }
+              - { label: Bild, name: image, widget: image }
+              - { label: Bildbeschreibung, name: image_alt, widget: string, required: false }
+              - { label: Text, name: text, widget: text }
+          - { label: "Text unter den Kacheln (Aufruf)", name: get_active_cta, widget: string, required: false }
           - { label: "Beiträge – Überschrift", name: posts_title, widget: string, required: false, hint: "Die Beiträge selbst stehen unter „Aktuelles (Beiträge)“." }
+          - { label: "Beiträge – Einleitung", name: posts_intro, widget: text, required: false }
           - { label: "Ältere Meldungen – Überschrift", name: archive_title, widget: string, required: false }
           - { label: Ältere Meldungen, name: body, widget: markdown }
       - name: wir

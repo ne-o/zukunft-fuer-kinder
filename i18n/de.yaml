@@ -28,6 +28,12 @@ project: Projekt
 reports_downloads: Berichte und Downloads
 back_to_projects: ← Alle Projekte
 timeline_title: Alle Projekte seit 2007
+filter_category: Kategorie
+filter_date: Datum
+filter_country: Land
+filter_all: Alle
+filter_results: Projekte
+filter_results_posts: Beiträge
 report_one: Bericht
 report_other: Berichte
 german_only_note: ''

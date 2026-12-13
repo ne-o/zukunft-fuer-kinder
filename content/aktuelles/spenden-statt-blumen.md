@@ -1,7 +1,7 @@
 ---
 title: 'Spenden statt Blumen: Danke für Ihre Anteilnahme'
 date: 2025-03-14
-category: Aus der Stiftung
+category: Anlassspenden & Privatinitiativen
 lead: Viele Menschen sind Herberts Wunsch gefolgt. Die Spenden sind für den Wiederaufbau einer Grundschule in Sindhuli bestimmt.
 image: images/ueber-uns/herbert-schoenebeck.jpg
 image_alt: Herbert Schönebeck lächelnd auf einem Felsen sitzend in den Bergen

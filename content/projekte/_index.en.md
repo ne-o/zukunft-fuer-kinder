@@ -1,9 +1,8 @@
 ---
 title: Projects
 lead: Since it was founded in June 2007, the Schönebeck-Stiftung „Zukunft für Kinder“ has supported projects in Nepal, Africa, Asia and the Caribbean – together with Plan.
+help_title: Where and how we help
 ---
-
-## The situation in Nepal
 
 ![](images/archiv/1389816231.webp)
 

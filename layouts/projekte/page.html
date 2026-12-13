@@ -4,9 +4,12 @@
    German text is shown. */ -}}
 {{- $de := partial "de-page.html" . -}}
 {{- $en := eq site.Language.Lang "en" -}}
-{{ partial "page-header.html" (dict "page" . "kicker" (printf "%s · %s · %s" (T "project") (partial "country.html" $de.Params.country) ($de.Date | time.Format "January 2006"))) }}
+{{- $kicker := slice (T "project") (partial "country.html" $de.Params.country) ($de.Date | time.Format "January 2006") -}}
+{{ partial "page-header.html" (dict "page" . "kicker" (delimit $kicker " · ")) }}
 <div class="container narrow">
   {{ if not $en }}{{ with $de.Params.note }}<p class="notice">{{ . }}</p>{{ end }}{{ end }}
+  {{ with $de.Params.kategorie }}<p class="chip-row">{{ range . }}<span class="chip">{{ . }}</span>{{ end }}</p>{{ end }}
+  {{ with $de.Params.datum }}<p class="notice"><strong>{{ if eq (len .) 1 }}Datum{{ else }}Daten{{ end }}:</strong> {{ range $i, $d := . }}{{ if $i }}, {{ end }}{{ time.Format "02.01.2006" $d }}{{ end }}</p>{{ end }}
   {{- if $de.Params.current }}{{ with cond $en hugo.Data.settings.donate_button_en hugo.Data.settings.donate_button }}
   <p class="notice">{{ T "current_project_notice" }} <a href="{{ partial "site-url.html" .url }}">{{ .label }}</a></p>
   {{- end }}{{ end }}

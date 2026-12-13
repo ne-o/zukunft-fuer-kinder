@@ -1,7 +1,7 @@
 ---
 title: Aktuelles
-kicker: Aktuelles
-headline: Aktuelles aus der Stiftung
+kicker: Übersicht
+headline: Wie Sie helfen können
 lead: Was ansteht und wie Menschen unsere Stiftung unterstützen.
 events_title: Bevorstehende Veranstaltungen
 events:
@@ -15,7 +15,24 @@ events:
     text: Strecke, Anmeldung und Ablauf geben wir hier bekannt, sobald sie feststehen.
     link_label: ''
     link_url: ''
-posts_title: Beiträge
+get_active_title: Aktiv werden und helfen
+get_active_intro: "Aktiv zu werden ist einfacher, als viele denken. Jede und jeder kann mitmachen – mit einer eigenen Idee, einer Aktion oder einfach durch Weitererzählen."
+get_active:
+  - title: Unternehmensengagement
+    image: images/archiv/roemerfamilie-1000px.webp
+    image_alt: Team der RÖMERFAMILIE, die die Stiftung unterstützt
+    text: "Unternehmen können unsere Projekte gezielt fördern – zum Beispiel als Partner, mit einer Sammelaktion im Team oder statt Kundengeschenken. So wird soziales Engagement gemeinsam wirksam."
+  - title: Spendenaktionen & Veranstaltungen
+    image: images/archiv/img-20181216-144531.webp
+    image_alt: Teilnehmende bei einer Sprintaktion zugunsten der Stiftung
+    text: "Ein Lauf, ein Marktstand oder eine Tombola: Mit einer eigenen Aktion bringen Menschen zusammen, was Kindern zugutekommt. Auch kleine Beiträge ergeben gemeinsam viel."
+  - title: Anlassspenden & Privatinitiativen
+    image: images/archiv/img-20190714-wa0009.webp
+    image_alt: Gäste bei einer Geburtstagsfeier, die für die Stiftung spenden
+    text: "Ob Geburtstag, Hochzeit oder persönlicher Wunsch: Statt Geschenken können Sie um eine Spende für Kinder bitten. Ein persönlicher Anlass wird so zu konkreter Hilfe."
+get_active_cta: "Sie möchten direkt helfen oder eine eigene Idee besprechen?"
+posts_title: Gemeinsam erreicht
+posts_intro: "Hier zeigen wir eine Auswahl bereits erfolgreich abgeschlossener Spendenaktionen. Für diese Unterstützung sind wir sehr dankbar. Wir hoffen, dass die Beispiele inspirieren – so wie uns die Großzügigkeit aller Spenderinnen und Spender immer wieder inspiriert."
 archive_title: Aus den vergangenen Jahren
 ---
 

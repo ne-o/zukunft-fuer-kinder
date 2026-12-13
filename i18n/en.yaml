@@ -26,6 +26,12 @@ project: Project
 reports_downloads: Reports and downloads
 back_to_projects: ← All projects
 timeline_title: All projects since 2007
+filter_category: Category
+filter_date: Date
+filter_country: Country
+filter_all: All
+filter_results: Projects
+filter_results_posts: Posts
 report_one: report
 report_other: reports
 german_only_note: ''
@@ -65,9 +71,13 @@ to_post: Read the post
 back_to_posts: ← All posts
 proceeds_for: The proceeds are intended for this project
 to_project_short: To the project
-# News categories (German name as stored in the post; spaces as _)
+# News categories (name as stored in the post; spaces as _, & kept)
 category_Spendenaktion: Fundraiser
 category_Veranstaltung: Event
 category_Aus_der_Stiftung: From the foundation
 category_Projektbericht: Project report
 category_Jahresrückblick: Year in review
+category_Unternehmensengagement: Corporate engagement
+category_Spendenaktionen_&_Veranstaltungen: Fundraisers & events
+category_Anlassspenden_&_Privatinitiativen: Occasion donations & private initiatives
+category_Jahresrückblicke_&_Spendenbilanzen: Annual reviews & donation reports

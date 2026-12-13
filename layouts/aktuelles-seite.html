@@ -5,6 +5,16 @@
    English where translated, else German; events and older news fall back
    to the German page when the English one has none. */ -}}
 {{- $de := partial "de-page.html" . -}}
+{{- $all := ((index hugo.Sites 0).GetPage "/aktuelles").RegularPages.ByDate.Reverse -}}
+{{- $scratch := newScratch -}}
+{{- $scratch.Set "cats" (slice) -}}
+{{- $scratch.Set "years" (slice) -}}
+{{- range $all -}}
+  {{- with .Params.category }}{{ $scratch.Add "cats" (slice .) }}{{ end -}}
+  {{- $scratch.Add "years" (slice (.Date.Format "2006")) -}}
+{{- end -}}
+{{- $cats := sort (uniq ($scratch.Get "cats")) -}}
+{{- $years := sort (uniq ($scratch.Get "years")) "value" "desc" -}}
 {{ partial "page-header.html" (dict "page" . "wide" true) }}
 
 {{- with .Params.events | default $de.Params.events }}
@@ -23,24 +33,83 @@
 </section>
 {{- end }}
 
-{{- with ((index hugo.Sites 0).GetPage "/aktuelles").RegularPages.ByDate.Reverse }}
-<section class="cards-section">
+{{- $ga := .Params.get_active | default $de.Params.get_active -}}
+{{- with $ga }}
+<section class="cards-section get-active-section"{{ if not $.Params.get_active }}{{ if ne $de $ }} lang="de"{{ end }}{{ end }}>
   <div class="container">
-    {{ with $.Params.posts_title }}<h2 class="section-title">{{ . }}</h2>{{ end }}
-    <div class="cards news-cards">
+    {{ with ($.Params.get_active_title | default $de.Params.get_active_title) }}<h2 class="section-title">{{ . }}</h2>{{ end }}
+    {{ with ($.Params.get_active_intro | default $de.Params.get_active_intro) }}<p class="section-intro narrow">{{ . }}</p>{{ end }}
+    <div class="cards cards-3">
       {{- range . }}
-      {{- $d := . }}{{ $p := partial "in-lang.html" . }}
-      <article class="card"{{ if partial "is-german-file.html" $p }} lang="de"{{ end }}>
-        {{ with .Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "sizes" "(min-width: 60em) 30vw, (min-width: 40em) 50vw, 100vw" "class" "card-img") }}{{ else }}<div class="img-fallback card-img" aria-hidden="true">{{ partial "category.html" .Params.category }}</div>{{ end }}
+      <article class="card">
+        {{ if .image }}{{ partial "img.html" (dict "src" .image "alt" (.image_alt | default "") "sizes" "(min-width: 60em) 30vw, (min-width: 40em) 50vw, 100vw" "class" "card-img") }}{{ end }}
         <div class="card-body">
-          <p class="kicker">{{ delimit (slice (partial "category.html" $d.Params.category) ($d.Date.Format "2006")) " · " }}</p>
-          <h3>{{ $p.Title }}</h3>
-          {{ with $p.Params.lead | default $d.Params.lead }}<p>{{ . }}</p>{{ end }}
-          <a class="card-link" href="{{ $p.RelPermalink }}">{{ T "to_post" }}<span class="visually-hidden">: {{ $p.Title }}</span></a>
+          <h3>{{ .title }}</h3>
+          {{ with .text }}<p>{{ . }}</p>{{ end }}
         </div>
       </article>
       {{- end }}
     </div>
+    <div class="get-active-cta">
+      {{ with ($.Params.get_active_cta | default $de.Params.get_active_cta) }}<p class="help-question">{{ . }}</p>{{ end }}
+      <div class="btn-row">
+        {{ with cond (eq site.Language.Lang "en") hugo.Data.settings.donate_button_en hugo.Data.settings.donate_button }}<a class="btn btn-cta" href="{{ partial "site-url.html" .url }}">{{ .label }}</a>{{ end }}
+        <a class="btn btn-ghost" href="{{ partial "page-url.html" "/kontakt" }}">{{ T "get_in_touch" }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $all }}
+<section class="cards-section news-overview" aria-labelledby="news-title">
+  <div class="container">
+    <div class="narrow">
+      {{ with $.Params.posts_title }}<h2 class="section-title" id="news-title">{{ . }}</h2>{{ end }}
+      {{ with ($.Params.posts_intro | default $de.Params.posts_intro) }}<p class="section-intro">{{ . }}</p>{{ end }}
+
+      <form class="project-filters news-filters" id="news-filters" aria-label="Filter">
+        <div class="filter-field">
+          <span class="filter-label">{{ T "filter_category" }}</span>
+          <details class="filter-dropdown" data-filter="category">
+            <summary class="filter-trigger"><span class="filter-value" data-default="{{ T "filter_all" }}">{{ T "filter_all" }}</span></summary>
+            <div class="filter-options" role="group" aria-label="{{ T "filter_category" }}">
+              {{- range $cats }}
+              <label class="filter-option"><input type="checkbox" value="{{ . }}"> <span>{{ partial "category.html" . }}</span></label>
+              {{- end }}
+            </div>
+          </details>
+        </div>
+        <div class="filter-field">
+          <span class="filter-label">{{ T "filter_date" }}</span>
+          <details class="filter-dropdown" data-filter="year">
+            <summary class="filter-trigger"><span class="filter-value" data-default="{{ T "filter_all" }}">{{ T "filter_all" }}</span></summary>
+            <div class="filter-options" role="group" aria-label="{{ T "filter_date" }}">
+              {{- range $years }}
+              <label class="filter-option"><input type="checkbox" value="{{ . }}"> <span>{{ . }}</span></label>
+              {{- end }}
+            </div>
+          </details>
+        </div>
+        <p class="filter-count" aria-live="polite"><span id="news-count">{{ len $all }}</span> {{ T "filter_results_posts" }}</p>
+      </form>
+    </div>
+
+    <div class="cards news-cards project-cards" id="news-grid">
+      {{- range . }}
+      {{- $d := . }}{{ $p := partial "in-lang.html" . }}
+      <article class="card news-card" data-category="{{ .Params.category | default "" }}" data-year="{{ .Date.Format "2006" }}"{{ if partial "is-german-file.html" $p }} lang="de"{{ end }}>
+        {{ if $p.RelPermalink }}<a class="card-media-link" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ end }}
+        {{ with .Params.image }}{{ partial "img.html" (dict "src" . "alt" "" "sizes" "(min-width: 72em) 18rem, (min-width: 50em) 45vw, 100vw" "class" "card-img") }}{{ else }}<div class="img-fallback card-img" aria-hidden="true">{{ $d.Date.Format "2006" }}</div>{{ end }}
+        {{ if $p.RelPermalink }}</a>{{ end }}
+        <div class="card-body">
+          <p class="kicker">{{ $d.Date.Format "2006" }}</p>
+          <h3>{{ if $p.RelPermalink }}<a class="card-link-cover" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ else }}{{ $p.Title }}{{ end }}</h3>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    <p class="filter-empty notice" id="news-empty" hidden>{{ if eq site.Language.Lang "en" }}No posts match the selected filters.{{ else }}Keine Beiträge passen zu den gewählten Filtern.{{ end }}</p>
   </div>
 </section>
 {{- end }}
@@ -52,4 +121,65 @@
   <div class="prose">{{ . }}</div>
 </section>
 {{- end }}
+
+<script>
+(function () {
+  var form = document.getElementById('news-filters');
+  var grid = document.getElementById('news-grid');
+  if (!form || !grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.news-card'));
+  var count = document.getElementById('news-count');
+  var empty = document.getElementById('news-empty');
+  var dropdowns = Array.prototype.slice.call(form.querySelectorAll('.filter-dropdown'));
+
+  function selectedValues(dropdown) {
+    return Array.prototype.slice.call(dropdown.querySelectorAll('input[type="checkbox"]:checked')).map(function (cb) { return cb.value; });
+  }
+  function matchAny(values, attr) {
+    if (!values.length) return true;
+    if (!attr) return false;
+    var items = attr.split('|');
+    return values.some(function (v) { return items.indexOf(v) !== -1; });
+  }
+  function updateLabel(dropdown) {
+    var valueEl = dropdown.querySelector('.filter-value');
+    if (!valueEl) return;
+    var labels = Array.prototype.slice.call(dropdown.querySelectorAll('input[type="checkbox"]:checked')).map(function (cb) {
+      var text = cb.parentNode.querySelector('span');
+      return text ? text.textContent.trim() : cb.value;
+    });
+    valueEl.textContent = labels.length ? labels.join(', ') : (valueEl.getAttribute('data-default') || '');
+    dropdown.classList.toggle('is-active', labels.length > 0);
+  }
+  function apply() {
+    var filters = {};
+    dropdowns.forEach(function (d) {
+      filters[d.getAttribute('data-filter')] = selectedValues(d);
+      updateLabel(d);
+    });
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = matchAny(filters.category, card.getAttribute('data-category'))
+        && matchAny(filters.year, card.getAttribute('data-year'));
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) count.textContent = shown;
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  form.addEventListener('change', apply);
+  form.addEventListener('toggle', function (e) {
+    var opened = e.target;
+    if (!opened.open) return;
+    dropdowns.forEach(function (d) { if (d !== opened) d.removeAttribute('open'); });
+  }, true);
+  document.addEventListener('click', function (e) {
+    dropdowns.forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') dropdowns.forEach(function (d) { d.removeAttribute('open'); });
+  });
+})();
+</script>
 {{ end }}

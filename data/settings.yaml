@@ -19,10 +19,8 @@ menu:
     url: /wir.html
   - label: Unsere Projekte
     url: /projekte.html
-  - label: Aktuelles
+  - label: Aktiv werden und helfen
     url: /fundraising.html
-  - label: So können Sie helfen
-    url: /ihre-hilfe.html
 
 donate_button:
   label: Spenden
@@ -36,10 +34,8 @@ menu_en:
     url: /en/about-us.html
   - label: Our projects
     url: /en/projects.html
-  - label: News
+  - label: Get involved
     url: /en/news.html
-  - label: How to help
-    url: /en/how-to-help.html
 
 donate_button_en:
   label: Donate
