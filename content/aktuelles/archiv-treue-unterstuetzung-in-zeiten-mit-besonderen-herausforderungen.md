@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Treue Unterstützung in Zeiten mit besonderen Herausforderungen"
 date: 2022-01-01
 category: "Jahresrückblicke & Spendenbilanzen"

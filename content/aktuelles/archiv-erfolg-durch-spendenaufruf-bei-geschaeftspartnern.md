@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Erfolg durch Spendenaufruf bei Geschäftspartnern"
 date: 2015-05-01
 category: "Unternehmensengagement"

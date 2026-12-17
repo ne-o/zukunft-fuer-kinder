@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "2x 60 = 120 plus doppelte Freude für alle"
 date: 2019-08-01
 category: "Anlassspenden & Privatinitiativen"

@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Christkindlmarkt 2017"
 date: 2017-12-15
 category: "Spendenaktionen & Veranstaltungen"

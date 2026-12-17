@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Viele Hände - tolle Ergebnisse (aber noch lange kein Ende)"
 date: 2016-06-01
 category: "Jahresrückblicke & Spendenbilanzen"

@@ -39,7 +39,7 @@ cards:
     image: images/klassenzimmer-nepal.jpg
     image_alt: Children in a temporary classroom in Nepal
     text: >-
-      In 2025, too, we are concentrating on Nepal: education, awareness and
+      In 2026, too, we are concentrating on Nepal: education, awareness and
       health care for children and young people – especially for girls, who
       are often disadvantaged.
     link_label: To our projects
@@ -48,10 +48,10 @@ cards:
     image: images/schulgruppe-nepal.jpg
     image_alt: A school class in Nepal in front of their school
     text: >-
-      We thank all supporters who helped us in 2024. Together with Plan
+      We thank all supporters who helped us in 2025. Together with Plan
       Deutschland, we make sure that your money is used in a targeted and
       sustainable way.
-    link_label: To the news
+    link_label: Get involved and help
     link_url: /en/news.html
   - title: Helping means sharing
     image: images/gespraechsrunde-nepal.jpg
@@ -60,7 +60,7 @@ cards:
       It doesn't take much to give children a piece of their future:
       education, health care and hygiene. Perhaps this will encourage you to
       make a small contribution.
-    link_label: How to help
+    link_label: Donate
     link_url: /en/how-to-help.html
 
 award:

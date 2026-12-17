@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Ein Dreißiger für die Stiftung (März 2010)"
 date: 2010-03-01
 category: "Anlassspenden & Privatinitiativen"

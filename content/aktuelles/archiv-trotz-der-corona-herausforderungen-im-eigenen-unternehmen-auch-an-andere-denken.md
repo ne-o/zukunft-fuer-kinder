@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Trotz der Corona-Herausforderungen im eigenen Unternehmen auch an andere denken"
 date: 2021-01-01
 category: "Unternehmensengagement"

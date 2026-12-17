@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Hochzeitskollekte für die Stiftung"
 date: 2012-06-01
 category: "Anlassspenden & Privatinitiativen"

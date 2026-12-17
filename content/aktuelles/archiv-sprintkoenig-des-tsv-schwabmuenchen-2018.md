@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Sprintkönig des TSV Schwabmünchen 2018"
 date: 2019-01-01
 category: "Spendenaktionen & Veranstaltungen"

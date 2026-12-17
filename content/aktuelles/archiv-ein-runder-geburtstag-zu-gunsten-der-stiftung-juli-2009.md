@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Ein runder Geburtstag zu Gunsten der Stiftung _(Juli 2009)"
 date: 2009-07-01
 category: "Anlassspenden & Privatinitiativen"

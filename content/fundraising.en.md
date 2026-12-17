@@ -11,14 +11,18 @@ get_active:
   - title: Corporate engagement
     image: images/archiv/roemerfamilie-1000px.webp
     image_alt: The RÖMERFAMILIE team supporting the foundation
+    image_fit: contain
+    image_position: "50% 50%"
     text: "Companies can support our projects in a targeted way – for example as a partner, with a team fundraising campaign, or instead of customer gifts. This makes social commitment effective together."
   - title: Fundraisers & events
     image: images/archiv/img-20181216-144531.webp
     image_alt: Participants at a sprint event in support of the foundation
+    image_position: "50% 35%"
     text: "A run, a market stall or a raffle: with your own event, people come together to raise funds for children. Even small contributions add up to a lot."
   - title: Occasion donations & private initiatives
     image: images/archiv/img-20190714-wa0009.webp
     image_alt: Guests at a birthday celebration donating to the foundation
+    image_position: "50% 20%"
     text: "Whether a birthday, wedding or personal wish: instead of gifts, you can ask for a donation for children. A personal occasion becomes concrete help."
 get_active_cta: "Would you like to help directly or talk about your own idea?"
 posts_title: Achieved together

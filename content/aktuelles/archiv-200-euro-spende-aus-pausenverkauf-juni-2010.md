@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "200 Euro Spende aus Pausenverkauf (Juni 2010)"
 date: 2010-06-01
 category: "Spendenaktionen & Veranstaltungen"

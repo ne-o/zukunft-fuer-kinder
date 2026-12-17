@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Es kann nur einen Sprinterkönig geben - aber viele freuen sich über die Spende (Jan 2015)"
 date: 2015-01-01
 category: "Spendenaktionen & Veranstaltungen"

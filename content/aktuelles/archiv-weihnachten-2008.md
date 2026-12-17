@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Weihnachten 2008"
 date: 2008-12-24
 category: "Spendenaktionen & Veranstaltungen"

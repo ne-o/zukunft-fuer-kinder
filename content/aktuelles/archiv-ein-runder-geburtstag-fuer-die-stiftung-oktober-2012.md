@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Ein runder Geburtstag für die Stiftung (Oktober 2012)"
 date: 2012-10-01
 category: "Anlassspenden & Privatinitiativen"

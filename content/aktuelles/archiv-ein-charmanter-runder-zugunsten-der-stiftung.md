@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Ein charmanter Runder zugunsten der Stiftung"
 date: 2019-03-01
 category: "Anlassspenden & Privatinitiativen"

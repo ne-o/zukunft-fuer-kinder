@@ -29,20 +29,20 @@ cards:
   - title: Projekte
     image: images/klassenzimmer-nepal.jpg
     image_alt: Kinder in einem provisorischen Klassenzimmer in Nepal
-    text: 'Auch 2025 konzentrieren wir uns auf Nepal: Bildung, Aufklärung und Gesundheitsvorsorge für Kinder und Jugendliche – besonders für Mädchen, die oft benachteiligt sind.'
+    text: 'Auch 2027 konzentrieren wir uns auf Nepal: Bildung, Aufklärung und Gesundheitsvorsorge für Kinder und Jugendliche – besonders für Mädchen, die oft benachteiligt sind.'
     link_label: Zu den Projekten
     link_url: /projekte.html
   - title: Gemeinsam mit Ihnen
     image: images/schulgruppe-nepal.jpg
     image_alt: Eine Schulklasse in Nepal vor ihrer Schule
-    text: Wir danken allen Förderern, die uns 2024 unterstützt haben. Mit Plan Deutschland stellen wir sicher, dass Ihre Mittel zielgerichtet und nachhaltig eingesetzt werden.
-    link_label: Zu Aktuelles
+    text: Wir danken allen Förderinnen und Förderern, die uns 2026 unterstützt haben. Mit Plan Deutschland stellen wir sicher, dass Ihre Mittel zielgerichtet und nachhaltig eingesetzt werden.
+    link_label: Aktiv werden und helfen
     link_url: /fundraising.html
   - title: Helfen heißt teilen
     image: images/gespraechsrunde-nepal.jpg
     image_alt: Gesprächsrunde mit Mädchen und Frauen in einem Dorf in Nepal
     text: 'Man braucht nicht viel, um Kindern ein Stück Zukunft zu schenken: Bildung, Gesundheitsvorsorge und Hygiene. Vielleicht motiviert Sie das, einen kleinen Beitrag zu leisten.'
-    link_label: So können Sie helfen
+    link_label: Spenden
     link_url: /ihre-hilfe.html
 award:
   title: Verdienstmedaille der Bundesrepublik Deutschland

@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Große Tombola auf dem Untermeitinger Christkindlmarkt 2017"
 date: 2017-12-01
 category: "Spendenaktionen & Veranstaltungen"

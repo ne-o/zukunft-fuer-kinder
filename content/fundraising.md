@@ -16,23 +16,30 @@ events:
     link_label: ''
     link_url: ''
 get_active_title: Aktiv werden und helfen
-get_active_intro: "Aktiv zu werden ist einfacher, als viele denken. Jede und jeder kann mitmachen – mit einer eigenen Idee, einer Aktion oder einfach durch Weitererzählen."
+get_active_intro: Aktiv zu werden ist einfacher, als viele denken. Jede und jeder kann mitmachen – mit einer eigenen Idee, einer Aktion oder einfach durch Weitererzählen.
 get_active:
   - title: Unternehmensengagement
+    visible: true
     image: images/archiv/roemerfamilie-1000px.webp
     image_alt: Team der RÖMERFAMILIE, die die Stiftung unterstützt
-    text: "Unternehmen können unsere Projekte gezielt fördern – zum Beispiel als Partner, mit einer Sammelaktion im Team oder statt Kundengeschenken. So wird soziales Engagement gemeinsam wirksam."
+    image_fit: contain
+    image_position: "50% 50%"
+    text: Unternehmen können unsere Projekte gezielt fördern – zum Beispiel als Partner, mit einer Sammelaktion im Team oder statt Kundengeschenken. So wird soziales Engagement gemeinsam wirksam.
   - title: Spendenaktionen & Veranstaltungen
+    visible: true
     image: images/archiv/img-20181216-144531.webp
     image_alt: Teilnehmende bei einer Sprintaktion zugunsten der Stiftung
-    text: "Ein Lauf, ein Marktstand oder eine Tombola: Mit einer eigenen Aktion bringen Menschen zusammen, was Kindern zugutekommt. Auch kleine Beiträge ergeben gemeinsam viel."
+    image_position: "50% 35%"
+    text: 'Ein Lauf, ein Marktstand oder eine Tombola: Mit einer eigenen Aktion bringen Menschen zusammen, was Kindern zugutekommt. Auch kleine Beiträge ergeben gemeinsam viel.'
   - title: Anlassspenden & Privatinitiativen
+    visible: true
     image: images/archiv/img-20190714-wa0009.webp
     image_alt: Gäste bei einer Geburtstagsfeier, die für die Stiftung spenden
-    text: "Ob Geburtstag, Hochzeit oder persönlicher Wunsch: Statt Geschenken können Sie um eine Spende für Kinder bitten. Ein persönlicher Anlass wird so zu konkreter Hilfe."
-get_active_cta: "Sie möchten direkt helfen oder eine eigene Idee besprechen?"
+    image_position: "50% 20%"
+    text: 'Ob Geburtstag, Hochzeit oder persönlicher Wunsch: Statt Geschenken können Sie um eine Spende für Kinder bitten. Ein persönlicher Anlass wird so zu konkreter Hilfe.'
+get_active_cta: Sie möchten direkt helfen oder eine eigene Idee besprechen?
 posts_title: Gemeinsam erreicht
-posts_intro: "Hier zeigen wir eine Auswahl bereits erfolgreich abgeschlossener Spendenaktionen. Für diese Unterstützung sind wir sehr dankbar. Wir hoffen, dass die Beispiele inspirieren – so wie uns die Großzügigkeit aller Spenderinnen und Spender immer wieder inspiriert."
+posts_intro: Hier zeigen wir eine Auswahl bereits erfolgreich abgeschlossener Spendenaktionen. Für diese Unterstützung sind wir sehr dankbar. Wir hoffen, dass die Beispiele inspirieren – so wie uns die Großzügigkeit aller Spenderinnen und Spender immer wieder inspiriert.
 archive_title: Aus den vergangenen Jahren
 ---
 

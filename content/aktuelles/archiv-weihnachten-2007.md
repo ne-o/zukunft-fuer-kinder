@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Weihnachten 2007"
 date: 2007-12-24
 category: "Spendenaktionen & Veranstaltungen"

@@ -362,6 +362,7 @@ collections:
           - "Spendenaktionen & Veranstaltungen"
           - "Anlassspenden & Privatinitiativen"
           - "Jahresrückblicke & Spendenbilanzen"
+      - { label: "Auf der Website anzeigen", name: visible, widget: boolean, default: true, required: false, i18n: false, hint: "Steuert, ob dieser Beitrag als Kachel unter „Gemeinsam erreicht“ erscheint." }
       - { label: Kurzfassung, name: lead, widget: text, i18n: true, hint: "Ein bis zwei Sätze – steht auf der Kachel und oben im Beitrag." }
       - { label: Foto, name: image, widget: image, required: false, hint: "Leer = farbige Fläche mit der Art des Beitrags." }
       - { label: Bildbeschreibung (für Blinde und Suchmaschinen), name: image_alt, widget: string, required: false, i18n: true }
@@ -422,8 +423,11 @@ collections:
             summary: "{{title}}"
             fields:
               - { label: Titel, name: title, widget: string }
+              - { label: Auf der Website anzeigen, name: visible, widget: boolean, default: true, required: false }
               - { label: Bild, name: image, widget: image }
               - { label: Bildbeschreibung, name: image_alt, widget: string, required: false }
+              - { label: Bilddarstellung, name: image_fit, widget: select, default: cover, required: false, options: [{ label: "Füllen (Ausschnitt)", value: cover }, { label: "Ganz zeigen (z. B. Logo)", value: contain }], hint: "„Ganz zeigen“ für Logos/Banner, damit nichts abgeschnitten wird." }
+              - { label: Bild-Ausschnitt/Position, name: image_position, widget: string, default: "50% 20%", required: false, hint: "CSS object-position, z. B. 50% 20% (oben) oder 50% 50% (mittig)." }
               - { label: Text, name: text, widget: text }
           - { label: "Text unter den Kacheln (Aufruf)", name: get_active_cta, widget: string, required: false }
           - { label: "Beiträge – Überschrift", name: posts_title, widget: string, required: false, hint: "Die Beiträge selbst stehen unter „Aktuelles (Beiträge)“." }
@@ -505,6 +509,7 @@ collections:
       - { name: kontakt, label: Kontakt, file: content/kontakt.md, fields: *page_fields }
       - { name: impressum, label: Impressum, file: content/impressum.md, fields: *page_fields }
       - { name: datenschutz, label: Datenschutz, file: content/datenschutz.md, fields: *page_fields }
+      - { name: jahresbericht, label: Jahresbericht 2026, file: content/jahresbericht-2026.md, fields: *page_fields }
       - { name: reise, label: Nepal-Besuch 2016, file: content/nepal-besuch-2016.md, fields: *page_fields }
       - { name: shree, label: Besuch aus Nepal 2019, file: content/impression-shree.md, fields: *page_fields }
 
@@ -542,3 +547,4 @@ collections:
       - { name: contact, label: Contact (Kontakt), file: content/kontakt.en.md, fields: *page_fields }
       - { name: legal, label: Legal notice (Impressum), file: content/impressum.en.md, fields: *page_fields }
       - { name: privacy, label: Privacy policy (Datenschutz), file: content/datenschutz.en.md, fields: *page_fields }
+      - { name: annual_report, label: Annual Report 2026 (Jahresbericht), file: content/jahresbericht-2026.en.md, fields: *page_fields }

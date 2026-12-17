@@ -577,6 +577,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .section-intro { max-width: 48rem; color: var(--c-muted); margin: -0.25rem 0 1.5rem; }
 .get-active-cta { margin-top: 1.5rem; }
 .get-active-cta .btn-row { margin-top: 0.75rem; }
+.get-active-section .card-img { aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+.get-active-section .card-img-contain { object-fit: contain; padding: 1rem; background: #fff; }
 @media (min-width: 60em) { .get-active-section .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .post-project { margin: 2rem 0; }
 

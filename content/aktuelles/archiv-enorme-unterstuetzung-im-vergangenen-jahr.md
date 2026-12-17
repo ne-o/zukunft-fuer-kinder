@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Enorme Unterstützung im vergangenen Jahr"
 date: 2023-01-01
 category: "Jahresrückblicke & Spendenbilanzen"

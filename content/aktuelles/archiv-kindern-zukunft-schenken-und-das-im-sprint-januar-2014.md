@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Kindern Zukunft schenken - und das im Sprint! (Januar 2014)"
 date: 2014-01-01
 category: "Spendenaktionen & Veranstaltungen"

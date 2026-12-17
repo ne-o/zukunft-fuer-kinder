@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "1\\. Benefizveranstaltung der Stiftung am 3. Oktober 2009"
 date: 2009-10-03
 category: "Spendenaktionen & Veranstaltungen"

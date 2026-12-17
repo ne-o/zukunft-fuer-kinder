@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Christkindlmarkt 2010"
 date: 2010-12-01
 category: "Spendenaktionen & Veranstaltungen"

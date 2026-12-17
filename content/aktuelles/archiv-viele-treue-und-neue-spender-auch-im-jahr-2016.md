@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Viele treue und neue Spender auch im Jahr 2016"
 date: 2017-01-01
 category: "Jahresrückblicke & Spendenbilanzen"

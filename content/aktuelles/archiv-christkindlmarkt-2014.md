@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Christkindlmarkt 2014"
 date: 2014-12-01
 category: "Spendenaktionen & Veranstaltungen"

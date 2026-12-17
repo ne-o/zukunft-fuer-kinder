@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Unumkehrbar gut – ein innovativer Kundengruß zum Jahresstart"
 date: 2021-02-01
 category: "Unternehmensengagement"

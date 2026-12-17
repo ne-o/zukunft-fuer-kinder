@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Reise mit Folgen"
 date: 2007-06-01
 category: "Anlassspenden & Privatinitiativen"

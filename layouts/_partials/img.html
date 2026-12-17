@@ -17,7 +17,7 @@
   {{- $fallback := $img.Resize (printf "%dx jpg q78" (cond (gt $img.Width 900) 900 $img.Width)) -}}
   <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $srcset ", " }}"
        sizes="{{ $.sizes | default "100vw" }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
-       alt="{{ $.alt }}"{{ with $.class }} class="{{ . }}"{{ end }}
+       alt="{{ $.alt }}"{{ with $.class }} class="{{ . }}"{{ end }}{{ with $.style }} style="{{ . }}"{{ end }}
        {{- if $.eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
 {{- else -}}
   {{- warnf "img partial: image %q not found in assets/" .src -}}

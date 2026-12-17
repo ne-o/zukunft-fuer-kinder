@@ -1,9 +1,9 @@
 ---
-title: "Another round birthday for the foundation (July 2013)"
+title: Another round birthday for the foundation (July 2013)
 date: 2013-07-01
-category: "Anlassspenden & Privatinitiativen"
-lead: "Being able to celebrate an 80th birthday is a gift – especially when you can celebrate it surrounded by family and friends and in more or less the best of health. So why not let others share in this happiness?..."
-image: "images/archiv/3774984.webp"
+category: Anlassspenden & Privatinitiativen
+lead: Being able to celebrate an 80th birthday is a gift – especially when you can celebrate it surrounded by family and friends and in more or less the best of health. So why not let others share in this happiness?...
+image: images/archiv/3774984.webp
 image_alt: ''
 project: ''
 ---

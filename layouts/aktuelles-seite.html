@@ -6,10 +6,14 @@
    to the German page when the English one has none. */ -}}
 {{- $de := partial "de-page.html" . -}}
 {{- $all := ((index hugo.Sites 0).GetPage "/aktuelles").RegularPages.ByDate.Reverse -}}
+{{- $visScratch := newScratch -}}
+{{- $visScratch.Set "items" (slice) -}}
+{{- range $all }}{{ if ne .Params.visible false }}{{ $visScratch.Add "items" (slice .) }}{{ end }}{{ end -}}
+{{- $shown := $visScratch.Get "items" -}}
 {{- $scratch := newScratch -}}
 {{- $scratch.Set "cats" (slice) -}}
 {{- $scratch.Set "years" (slice) -}}
-{{- range $all -}}
+{{- range $shown -}}
   {{- with .Params.category }}{{ $scratch.Add "cats" (slice .) }}{{ end -}}
   {{- $scratch.Add "years" (slice (.Date.Format "2006")) -}}
 {{- end -}}
@@ -34,15 +38,22 @@
 {{- end }}
 
 {{- $ga := .Params.get_active | default $de.Params.get_active -}}
-{{- with $ga }}
+{{- $gaScratch := newScratch -}}
+{{- $gaScratch.Set "items" (slice) -}}
+{{- range $ga }}{{ if ne .visible false }}{{ $gaScratch.Add "items" (slice .) }}{{ end }}{{ end -}}
+{{- $gaVis := $gaScratch.Get "items" -}}
+{{- if $ga }}
 <section class="cards-section get-active-section"{{ if not $.Params.get_active }}{{ if ne $de $ }} lang="de"{{ end }}{{ end }}>
   <div class="container">
     {{ with ($.Params.get_active_title | default $de.Params.get_active_title) }}<h2 class="section-title">{{ . }}</h2>{{ end }}
     {{ with ($.Params.get_active_intro | default $de.Params.get_active_intro) }}<p class="section-intro narrow">{{ . }}</p>{{ end }}
+    {{- with $gaVis }}
     <div class="cards cards-3">
       {{- range . }}
+      {{- $fit := .image_fit | default "cover" -}}
+      {{- $pos := .image_position | default "50% 20%" -}}
       <article class="card">
-        {{ if .image }}{{ partial "img.html" (dict "src" .image "alt" (.image_alt | default "") "sizes" "(min-width: 60em) 30vw, (min-width: 40em) 50vw, 100vw" "class" "card-img") }}{{ end }}
+        {{ if .image }}{{ partial "img.html" (dict "src" .image "alt" (.image_alt | default "") "sizes" "(min-width: 60em) 30vw, (min-width: 40em) 50vw, 100vw" "class" (printf "card-img%s" (cond (eq $fit "contain") " card-img-contain" "")) "style" (printf "object-position:%s" $pos)) }}{{ end }}
         <div class="card-body">
           <h3>{{ .title }}</h3>
           {{ with .text }}<p>{{ . }}</p>{{ end }}
@@ -50,6 +61,7 @@
       </article>
       {{- end }}
     </div>
+    {{- end }}
     <div class="get-active-cta">
       {{ with ($.Params.get_active_cta | default $de.Params.get_active_cta) }}<p class="help-question">{{ . }}</p>{{ end }}
       <div class="btn-row">
@@ -61,7 +73,7 @@
 </section>
 {{- end }}
 
-{{- with $all }}
+{{- with $shown }}
 <section class="cards-section news-overview" aria-labelledby="news-title">
   <div class="container">
     <div class="narrow">
@@ -91,7 +103,7 @@
             </div>
           </details>
         </div>
-        <p class="filter-count" aria-live="polite"><span id="news-count">{{ len $all }}</span> {{ T "filter_results_posts" }}</p>
+        <p class="filter-count" aria-live="polite"><span id="news-count">{{ len $shown }}</span> {{ T "filter_results_posts" }}</p>
       </form>
     </div>
 

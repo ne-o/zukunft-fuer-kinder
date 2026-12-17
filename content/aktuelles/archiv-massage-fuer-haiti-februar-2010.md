@@ -1,4 +1,5 @@
 ---
+visible: false
 title: "Massage für Haiti __(Februar 2010)"
 date: 2010-02-01
 category: "Spendenaktionen & Veranstaltungen"
